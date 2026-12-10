@@ -1,0 +1,23 @@
+[
+  {
+    "fullName": "Andi Pratama",
+    "address": "Jakarta Selatan, DKI Jakarta",
+    "phoneNumber": "081234567890",
+    "avatar": "https://images.unsplash.com/photo-1500648767791-00dcc994a43e",
+    "UserId": 1
+  },
+  {
+    "fullName": "Siti Aisyah",
+    "address": "Jakarta Barat, DKI Jakarta",
+    "phoneNumber": "082345678901",
+    "avatar": "https://images.unsplash.com/photo-1494790108377-be9c29b29330",
+    "UserId": 2
+  },
+  {
+    "fullName": "Budi Santoso",
+    "address": "Jakarta Timur, DKI Jakarta",
+    "phoneNumber": "083456789012",
+    "avatar": "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d",
+    "UserId": 3
+  }
+]

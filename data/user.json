@@ -1,0 +1,20 @@
+[
+  {
+    "username": "seller01",
+    "email": "seller01@mail.com",
+    "password": "12345",
+    "role": "seller"
+  },
+  {
+    "username": "buyer01",
+    "email": "buyer01@mail.com",
+    "password": "12345",
+    "role": "buyer"
+  },
+  {
+    "username": "buyer02",
+    "email": "buyer02@mail.com",
+    "password": "12345",
+    "role": "buyer"
+  }
+]

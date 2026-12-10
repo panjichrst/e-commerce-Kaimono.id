@@ -1,0 +1,38 @@
+[
+  {
+    "comment": "Produk sangat bagus dan sesuai deskripsi.",
+    "rating": 5,
+    "UserId": 2,
+    "ProductId": 1
+  },
+  {
+    "comment": "Pengiriman cepat, kualitas mantap.",
+    "rating": 4,
+    "UserId": 3,
+    "ProductId": 1
+  },
+  {
+    "comment": "Keyboard responsif dan nyaman digunakan.",
+    "rating": 5,
+    "UserId": 2,
+    "ProductId": 2
+  },
+  {
+    "comment": "Tas cukup kuat untuk travelling jauh.",
+    "rating": 4,
+    "UserId": 3,
+    "ProductId": 3
+  },
+  {
+    "comment": "Anak saya sangat suka mainan ini.",
+    "rating": 5,
+    "UserId": 2,
+    "ProductId": 4
+  },
+  {
+    "comment": "Bahannya nyaman dan ukurannya pas.",
+    "rating": 4,
+    "UserId": 3,
+    "ProductId": 5
+  }
+]

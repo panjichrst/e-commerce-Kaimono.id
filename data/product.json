@@ -1,0 +1,90 @@
+[
+  {
+    "productName": "Sony WH-1000XM5",
+    "price": 5499000,
+    "stock": 15,
+    "imageUrl": "https://cdn.pixabay.com/photo/2016/11/29/09/08/headphones-1868612_1280.jpg",
+    "description": "Wireless headphone dengan noise cancelling premium.",
+    "UserId": 1
+  },
+  {
+    "productName": "Mechanical Keyboard RGB",
+    "price": 899000,
+    "stock": 20,
+    "imageUrl": "https://images.unsplash.com/photo-1511467687858-23d96c32e4ae",
+    "description": "Keyboard gaming dengan switch tactile dan RGB lighting.",
+    "UserId": 1
+  },
+  {
+    "productName": "Gaming Mouse Wireless",
+    "price": 599000,
+    "stock": 25,
+    "imageUrl": "https://images.unsplash.com/photo-1527814050087-3793815479db",
+    "description": "Mouse gaming ringan dengan sensor akurat.",
+    "UserId": 1
+  },
+  {
+    "productName": "Oversized Hoodie Premium",
+    "price": 329000,
+    "stock": 40,
+    "imageUrl": "https://images.unsplash.com/photo-1556821840-3a63f95609a7",
+    "description": "Hoodie premium berbahan fleece lembut.",
+    "UserId": 1
+  },
+  {
+    "productName": "Sneakers Urban Series",
+    "price": 749000,
+    "stock": 35,
+    "imageUrl": "https://images.unsplash.com/photo-1542291026-7eec264c27ff",
+    "description": "Sepatu kasual modern untuk aktivitas sehari-hari.",
+    "UserId": 1
+  },
+  {
+    "productName": "Smart Watch Pro",
+    "price": 2499000,
+    "stock": 18,
+    "imageUrl": "https://images.unsplash.com/photo-1523275335684-37898b6baf30",
+    "description": "Jam pintar dengan fitur kesehatan lengkap.",
+    "UserId": 1
+  },
+  {
+    "productName": "Yoga Matras Premium",
+    "price": 199000,
+    "stock": 50,
+    "imageUrl": "https://images.unsplash.com/photo-1518611012118-696072aa579a",
+    "description": "Matras yoga anti slip dengan ketebalan ideal.",
+    "UserId": 1
+  },
+  {
+    "productName": "Protein Whey Isolate",
+    "price": 849000,
+    "stock": 22,
+    "imageUrl": "https://images.unsplash.com/photo-1593095948071-474c5cc2989d",
+    "description": "Suplemen protein untuk menunjang aktivitas olahraga.",
+    "UserId": 1
+  },
+  {
+    "productName": "Skincare Brightening Set",
+    "price": 429000,
+    "stock": 28,
+    "imageUrl": "https://images.unsplash.com/photo-1571781926291-c477ebfd024b",
+    "description": "Paket skincare untuk membantu mencerahkan kulit.",
+    "UserId": 1
+  },
+  {
+    "productName": "Minimalist Desk Lamp",
+    "price": 279000,
+    "stock": 30,
+    "imageUrl": "https://images.unsplash.com/photo-1507473885765-e6ed057f782c",
+    "description": "Lampu meja minimalis untuk ruang kerja.",
+    "UserId": 1
+  },
+  {
+    "productName": "PlayStation 5 Slim",
+    "price": 8999000,
+    "stock": 8,
+    "imageUrl": "https://images.unsplash.com/photo-1606813907291-d86efa9b94db",
+    "description": "Konsol game generasi terbaru dengan performa tinggi.",
+    "UserId": 1
+  }
+]
