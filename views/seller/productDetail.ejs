@@ -50,7 +50,13 @@
     <div class="surface-card p-4 p-md-5 mb-4">
       <div class="row g-4 align-items-start">
         <div class="col-md-5">
-          <img src="<%= product.imageUrl %>" alt="<%= product.productName %>" class="detail-img" />
+            <img
+              src="<%= product.imageUrl.startsWith('http')
+                  ? product.imageUrl
+                  : '/uploads/' + product.imageUrl %>"
+              alt="<%= product.productName %>"
+              class="detail-img"
+            />
         </div>
         <div class="col-md-7">
           <div class="mb-2">

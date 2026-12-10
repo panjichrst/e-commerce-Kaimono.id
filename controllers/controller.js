@@ -58,10 +58,10 @@ class Controller {
 
   static async getLogin(req, res) {
     try {
-      const { error, registered } = req.query;
+      const { errors, registered } = req.query;
       res.render('login', {
         title: 'Login Seller',
-        error: error || null,
+        errors: errors || null,
         registered: registered === '1',
         currentUser: req.session.user || null
       });
@@ -74,13 +74,26 @@ class Controller {
     try {
       const { email, password } = req.body;
 
-      if (!email || !password) {
-        return res.render('login', {
-          title: 'Login Seller',
-          error: 'Email dan password wajib diisi.',
-          registered: false,
-          currentUser: req.session.user || null
-        });
+      let errors = [];
+
+      if (!email) {
+        errors.push('Email wajib diisi.');
+      }
+
+      if (!password) {
+        errors.push('Password wajib diisi.');
+      }
+
+      if (email && !email.includes('@')) {
+        errors.push('Format email tidak valid.');
+      }
+
+      if (password && password.length < 5) {
+        errors.push('Password minimal 5 karakter.');
+      }
+
+      if (errors.length) {
+        return res.redirect(`/login?errors=${errors}`);
       }
 
       const user = await User.findOne({
@@ -89,12 +102,7 @@ class Controller {
       });
 
       if (!user) {
-        return res.render('login', {
-          title: 'Login Seller',
-          error: 'Email atau password tidak sesuai.',
-          registered: false,
-          currentUser: req.session.user || null
-        });
+        return res.redirect('/login?errors=Email atau password tidak sesuai.');
       }
 
       const validPassword = user.password.startsWith('$2')
@@ -102,21 +110,11 @@ class Controller {
         : password === user.password;
 
       if (!validPassword) {
-        return res.render('login', {
-          title: 'Login Seller',
-          error: 'Email atau password tidak sesuai.',
-          registered: false,
-          currentUser: req.session.user || null
-        });
+        return res.redirect('/login?errors=Email atau password tidak sesuai.');
       }
 
       if (user.role !== 'seller') {
-        return res.render('login', {
-          title: 'Login Seller',
-          error: 'Akun ini bukan role Seller.',
-          registered: false,
-          currentUser: req.session.user || null
-        });
+        return res.redirect('/login?errors=Akun ini bukan role Seller.');
       }
 
       req.session.user = {
@@ -127,6 +125,7 @@ class Controller {
       };
 
       res.redirect('/seller/products');
+
     } catch (error) {
       res.send(error);
     }
@@ -308,7 +307,8 @@ class Controller {
   static async postEditProduct(req, res) {
     const { id } = req.params;
     try {
-      const { productName, price, stock, imageUrl, description, categoryIds } = req.body;
+      const imageUrl = req.file.filename
+      const { productName, price, stock, description, categoryIds } = req.body;
       const selectedCategories = Array.isArray(categoryIds)
         ? categoryIds.map(Number)
         : categoryIds

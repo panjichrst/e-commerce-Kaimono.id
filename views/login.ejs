@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title><%= title %></title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <style>
+    body {
+      background: linear-gradient(180deg, #f4f5f8 0%, #eceff4 100%);
+      color: #1e293b;
+      min-height: 100vh;
+    }
+    .auth-card {
+      max-width: 420px;
+      background: linear-gradient(180deg, #ffffff 0%, #f9fafc 100%);
+      border: 1px solid #dce1e8;
+      border-radius: 14px;
+      box-shadow: 0 6px 20px rgba(15, 23, 42, 0.04);
+    }
+    .form-control {
+      background-color: #f8fafc;
+      border-color: #cbd5e1;
+      color: #0f172a;
+    }
+    .form-control:focus {
+      background-color: #ffffff;
+      border-color: #4f46e5;
+      box-shadow: 0 0 0 0.2rem rgba(79, 70, 229, 0.12);
+    }
+    .btn-primary-slate {
+      background-color: #1e293b;
+      border-color: #1e293b;
+      color: #ffffff;
+    }
+    .btn-primary-slate:hover {
+      background-color: #0f172a;
+      border-color: #0f172a;
+      color: #ffffff;
+    }
+  </style>
+</head>
+<body>
+  <%- include('partials/navbar') %>
+
+  <main class="container py-5">
+    <div class="auth-card mx-auto p-4 p-md-5">
+      <div class="mb-4">
+        <div class="text-uppercase small fw-semibold mb-1" style="color: #4f46e5;">Autentikasi</div>
+        <h1 class="h4 fw-semibold mb-1" style="color: #0f172a;">Login Seller</h1>
+        <p class="small mb-0" style="color: #64748b;">Masuk untuk mengelola produk di Kaimono.id.</p>
+      </div>
+
+      <% if (registered) { %>
+        <div class="alert alert-success py-2 small" role="alert">
+          Registrasi berhasil. Silakan login menggunakan akun Seller Anda.
+        </div>
+      <% } %>
+
+      <% if (errors) { %>
+      <div
+        class="p-3 mb-3 rounded border"
+        style="background-color: #fef2f2; border-color: #fecaca;"
+      >
+        <% errors.split(',').forEach(el => { %>
+          <p class="mb-1 small" style="color: red;">
+            <%= el %>
+          </p>
+        <% }) %>
+      </div>
+      <% } %>
+      
+
+      <form action="/login" method="POST">
+        <div class="mb-3">
+          <label for="email" class="form-label small fw-medium" style="color: #334155;">Email</label>
+          <input
+            type="text"
+            class="form-control"
+            id="email"
+            name="email"
+            placeholder="seller01@mail.com"
+          />
+        </div>
+
+        <div class="mb-4">
+          <label for="password" class="form-label small fw-medium" style="color: #334155;">Password</label>
+          <input
+            type="password"
+            class="form-control"
+            id="password"
+            name="password"
+            placeholder="Masukkan password"
+          />
+        </div>
+
+        <button type="submit" class="btn btn-primary-slate w-100 py-2">Masuk</button>
+      </form>
+
+      <div class="text-center mt-4 pt-3 small" style="border-top: 1px solid #e2e8f0; color: #64748b;">
+        Belum punya akun seller?
+        <a href="/register" class="fw-medium text-decoration-none" style="color: #4f46e5;">Daftar di sini</a>
+      </div>
+    </div>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
