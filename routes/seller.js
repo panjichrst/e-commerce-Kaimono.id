@@ -12,7 +12,7 @@ router.get('/products/add',
   Controller.getAddProduct
 );
 
-router.post('/products/add',
+router.post('/products/add',upload.single('image'),
   Controller.postAddProduct
 );
 

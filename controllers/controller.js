@@ -58,9 +58,10 @@ class Controller {
 
   static async getLogin(req, res) {
     try {
-      const { errors, registered } = req.query;
+      const { error, errors, registered } = req.query;
       res.render('login', {
         title: 'Login Seller',
+        error: error || null,
         errors: errors || null,
         registered: registered === '1',
         currentUser: req.session.user || null
@@ -75,23 +76,18 @@ class Controller {
       const { email, password } = req.body;
 
       let errors = [];
-
       if (!email) {
         errors.push('Email wajib diisi.');
       }
-
       if (!password) {
         errors.push('Password wajib diisi.');
       }
-
       if (email && !email.includes('@')) {
         errors.push('Format email tidak valid.');
       }
-
       if (password && password.length < 5) {
         errors.push('Password minimal 5 karakter.');
       }
-
       if (errors.length) {
         return res.redirect(`/login?errors=${errors}`);
       }
@@ -125,7 +121,6 @@ class Controller {
       };
 
       res.redirect('/seller/products');
-
     } catch (error) {
       res.send(error);
     }
@@ -183,12 +178,14 @@ class Controller {
 
   static async postAddProduct(req, res) {
     try {
-      const { productName, price, stock, imageUrl, description, categoryIds } = req.body;
+      const { productName, price, stock, description, categoryIds } = req.body;
       const selectedCategories = Array.isArray(categoryIds)
         ? categoryIds.map(Number)
         : categoryIds
           ? [Number(categoryIds)]
           : [];
+
+      const imageUrl = req.file ? req.file.filename : '';
 
       const createdProduct = await Product.create({
         productName,
@@ -307,7 +304,11 @@ class Controller {
   static async postEditProduct(req, res) {
     const { id } = req.params;
     try {
-      const imageUrl = req.file.filename
+      const product = await Product.findByPk(id);
+      if (!product) {
+        return res.redirect('/seller/products?notice=Produk tidak ditemukan');
+      }
+
       const { productName, price, stock, description, categoryIds } = req.body;
       const selectedCategories = Array.isArray(categoryIds)
         ? categoryIds.map(Number)
@@ -315,15 +316,20 @@ class Controller {
           ? [Number(categoryIds)]
           : [];
 
-      await Product.update(
-        { productName, price, stock, imageUrl, description },
-        { where: { id } }
-      );
+      const imageUrl = req.file ? req.file.filename : product.imageUrl;
 
-      await ProductCategory.destroy({ where: { ProductId: id } });
+      await product.update({
+        productName,
+        price,
+        stock,
+        imageUrl,
+        description
+      });
+
+      await ProductCategory.destroy({ where: { ProductId: product.id } });
       if (selectedCategories.length > 0) {
         const rows = selectedCategories.map((CategoryId) => ({
-          ProductId: Number(id),
+          ProductId: product.id,
           CategoryId
         }));
         await ProductCategory.bulkCreate(rows);
@@ -340,25 +346,19 @@ class Controller {
     }
   }
 
-  static deleteProduct(req, res) {
-    const { id } = req.params;
+  static async deleteProduct(req, res) {
+    try {
+      const { id } = req.params;
+      const product = await Product.findByPk(id);
 
-    Product.findByPk(id)
-      .then((product) => {
-        return ProductCategory.destroy({ where: { ProductId: product.id } }).then(() => product);
-      })
-      .then((product) => {
-        return Review.destroy({ where: { ProductId: product.id } }).then(() => product);
-      })
-      .then((product) => {
-        return product.destroy();
-      })
-      .then(() => {
-        res.redirect('/seller/products?notice=Produk berhasil dihapus');
-      })
-      .catch((error) => {
-        res.send(error);
-      });
+      await ProductCategory.destroy({ where: { ProductId: product.id } });
+      await Review.destroy({ where: { ProductId: product.id } });
+      await product.destroy();
+
+      res.redirect('/seller/products?notice=Produk berhasil dihapus');
+    } catch (error) {
+      res.send(error);
+    }
   }
 }
 

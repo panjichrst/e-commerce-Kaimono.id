@@ -20,7 +20,7 @@ module.exports = (sequelize, DataTypes) => {
     }
 
     getSummary(formatRupiah) {
-      const harga = formatRupiah(this.price)
+      const harga = formatRupiah(this.price);
       return `${this.productName} - ${harga} (${this.stockLabel})`;
     }
 
@@ -76,7 +76,6 @@ module.exports = (sequelize, DataTypes) => {
         allowNull: false,
         validate: {
           notNull: { msg: 'Harga wajib diisi.' },
-          notEmpty: { msg: 'Harga tidak boleh kosong.' },
           isInt: { msg: 'Harga harus berupa bilangan bulat.' },
           min: {
             args: [1000],
@@ -89,7 +88,6 @@ module.exports = (sequelize, DataTypes) => {
         allowNull: false,
         validate: {
           notNull: { msg: 'Stok wajib diisi.' },
-          notEmpty: { msg: 'Stok tidak boleh kosong.' },
           isInt: { msg: 'Stok harus berupa bilangan bulat.' },
           min: {
             args: [0],
@@ -101,9 +99,8 @@ module.exports = (sequelize, DataTypes) => {
         type: DataTypes.STRING,
         allowNull: false,
         validate: {
-          notNull: { msg: 'URL gambar wajib diisi.' },
-          notEmpty: { msg: 'URL gambar tidak boleh kosong.' },
-          isUrl: { msg: 'Format URL gambar harus valid (diawali http:// atau https://).' }
+          notNull: { msg: 'Gambar produk wajib diisi.' },
+          notEmpty: { msg: 'Gambar produk tidak boleh kosong.' }
         }
       },
       description: {
@@ -131,9 +128,7 @@ module.exports = (sequelize, DataTypes) => {
           if (typeof product.productName === 'string') {
             product.productName = product.productName.trim();
           }
-          if (!product.imageUrl || product.imageUrl.trim() === '') {
-            product.imageUrl = 'https://images.unsplash.com/photo-1523275335684-37898b6baf30';
-          } else {
+          if (typeof product.imageUrl === 'string') {
             product.imageUrl = product.imageUrl.trim();
           }
           if (typeof product.description === 'string') {

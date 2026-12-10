@@ -67,10 +67,15 @@
 
         <div class="mb-3">
           <label class="form-label small fw-medium">Gambar Produk Saat Ini</label>
-
-          <img src="/uploads/<%= product.imageUrl %>" class="img-fluid rounded border d-block mb-2" style="max-width: 200px;">
-
-          <input type="file" id="image" name="image" class="form-control">
+          <img
+            src="<%= product.imageUrl && product.imageUrl.startsWith('http')
+              ? product.imageUrl
+              : '/uploads/' + product.imageUrl %>"
+            alt="<%= product.productName %>"
+            class="img-fluid rounded border d-block mb-2"
+            style="max-width: 200px;"
+          />
+          <input type="file" id="image" name="image" class="form-control" />
         </div>
 
         <div class="mb-3">
