@@ -48,7 +48,7 @@
         </div>
       <% } %>
 
-      <form action="/seller/products/add" method="POST">
+      <form action="/seller/products/add" method="POST" enctype="multipart/form-data">
         <div class="mb-3">
           <label for="productName" class="form-label small fw-medium">Nama Produk</label>
           <input type="text" id="productName" name="productName" class="form-control" />
@@ -66,8 +66,8 @@
         </div>
 
         <div class="mb-3">
-          <label for="imageUrl" class="form-label small fw-medium">URL Gambar Produk</label>
-          <input type="text" id="imageUrl" name="imageUrl" class="form-control" placeholder="https://..." />
+          <label for="image" class="form-label small fw-medium">Gambar Produk</label>
+          <input type="file" id="image" name="image" class="form-control" />
         </div>
 
         <div class="mb-3">
