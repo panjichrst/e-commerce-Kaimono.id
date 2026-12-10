@@ -1,6 +1,6 @@
 Tema : Toko / e-commerce
 Judul : Kaimono.id
-Package : Multer, pdfkit, sweetalert2
+Package : Multer
 Schema : Tertera
 - Users
 - Profiles
